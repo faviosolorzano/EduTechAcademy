@@ -9,14 +9,14 @@ import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
 
 @Composable
-fun HomeScreen(navController: NavController) {
+fun HomeScreen(navController: NavController, nombre: String, correo: String) {
     Column(
         modifier = Modifier.fillMaxSize().padding(24.dp),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
         Spacer(modifier = Modifier.height(40.dp))
 
-        Text(text = "¡Bienvenido a EduTech Academy!", style = MaterialTheme.typography.headlineSmall)
+        Text(text = "¡Bienvenido, $nombre!", style = MaterialTheme.typography.headlineSmall)
         Spacer(modifier = Modifier.height(8.dp))
 
         Text(text = "¿Qué deseas hacer hoy?", style = MaterialTheme.typography.bodyLarge)
@@ -31,7 +31,7 @@ fun HomeScreen(navController: NavController) {
         Spacer(modifier = Modifier.height(16.dp))
 
         Button(
-            onClick = { navController.navigate("perfil") },
+            onClick = { navController.navigate("miscursos/$nombre") },
             modifier = Modifier.fillMaxWidth().height(56.dp)
         ) {
             Text("Mis Cursos")
@@ -39,7 +39,7 @@ fun HomeScreen(navController: NavController) {
         Spacer(modifier = Modifier.height(16.dp))
 
         Button(
-            onClick = { navController.navigate("perfil") },
+            onClick = { navController.navigate("perfil/$nombre/$correo") },
             modifier = Modifier.fillMaxWidth().height(56.dp)
         ) {
             Text("Perfil")

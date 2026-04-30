@@ -50,17 +50,13 @@ fun LoginScreen(navController: NavController) {
                 if (correo.isEmpty() || contrasena.isEmpty()) {
                     error = "Completa todos los campos"
                 } else {
-                    navController.navigate("home")
+                    val nombre = correo.substringBefore("@")
+                    navController.navigate("home/$nombre/$correo")
                 }
             },
             modifier = Modifier.fillMaxWidth()
         ) {
             Text("Ingresar")
-        }
-        Spacer(modifier = Modifier.height(8.dp))
-
-        TextButton(onClick = { navController.navigate("registro") }) {
-            Text("Registrarse")
         }
     }
 }
