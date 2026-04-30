@@ -9,6 +9,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
 import com.example.edutechacademy.listaCursos
+import com.example.edutechacademy.cursosInscritos
 
 @Composable
 fun DetalleCursoScreen(navController: NavController, cursoId: Int) {
@@ -32,6 +33,19 @@ fun DetalleCursoScreen(navController: NavController, cursoId: Int) {
             Text("Categoría: ${curso.categoria}")
             Spacer(modifier = Modifier.height(16.dp))
             Text(curso.descripcion, style = MaterialTheme.typography.bodyLarge)
+
+            Spacer(modifier = Modifier.height(16.dp))
+            Button(
+                onClick = {
+                    if (!cursosInscritos.contains(curso)) {
+                        cursosInscritos.add(curso)
+                    }
+                    navController.popBackStack()
+                },
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                Text("Inscribirse")
+            }
 
         }
     }

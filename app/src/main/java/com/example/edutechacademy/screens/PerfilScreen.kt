@@ -10,7 +10,7 @@ import com.example.edutechacademy.listaCursos
 
 @Composable
 fun PerfilScreen(navController: NavController, nombre: String, correo: String) {
-    val cursosInscritos = listaCursos.take(3)
+    val cursosInscritos = com.example.edutechacademy.cursosInscritos
 
     Column(modifier = Modifier.fillMaxSize().padding(16.dp)) {
         Text("Mi Perfil", style = MaterialTheme.typography.headlineSmall)

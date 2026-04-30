@@ -8,6 +8,7 @@ data class Curso(
     val categoria: String,
     val descripcion: String,
     val duracion: String
+
 )
 
 val listaCursos = listOf(
@@ -18,3 +19,5 @@ val listaCursos = listOf(
     Curso(5, "Branding Personal", "Pedro Ruiz", "Intermedio", "Negocios", "Construye tu marca personal.", "5 horas"),
     Curso(6, "Ilustración Digital", "Sofía Díaz", "Básico", "Diseño", "Aprende a ilustrar desde cero.", "7 horas")
 )
+
+val cursosInscritos = mutableListOf<Curso>()

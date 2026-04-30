@@ -12,7 +12,7 @@ import com.example.edutechacademy.listaCursos
 
 @Composable
 fun MisCursosScreen(navController: NavController, nombre: String) {
-    val cursosInscritos = listaCursos.take(3)
+    val cursosInscritos = com.example.edutechacademy.cursosInscritos
 
     Column(modifier = Modifier.fillMaxSize().padding(16.dp)) {
         Text("Cursos de $nombre", style = MaterialTheme.typography.headlineSmall)
@@ -30,6 +30,17 @@ fun MisCursosScreen(navController: NavController, nombre: String) {
                         )
                         Spacer(modifier = Modifier.height(4.dp))
                         Text("50% completado")
+
+                        Spacer(modifier = Modifier.height(8.dp))
+                        Button(
+                            onClick = {
+                                com.example.edutechacademy.cursosInscritos.remove(curso)
+                                navController.popBackStack()
+                                navController.navigate("miscursos/$nombre")
+                            }
+                        ) {
+                            Text("Eliminar")
+                        }
                     }
                 }
             }
